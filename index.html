@@ -66,11 +66,69 @@ html,body{min-height:100%;width:100%;margin:0;background:#151914}
 @media(min-width:1100px){.grid{gap:20px}.tile{min-height:185px;padding:24px}}
 @media(max-width:520px){.inner{padding:16px}}
 </style>
+<style id="office-startup-style">
+#officeStartup{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(ellipse at center,#3b3422 0%,#1c2019 45%,#111611 100%);color:#f8efda;font-family:Arial,Helvetica,sans-serif;opacity:1;transition:opacity .35s ease}
+#officeStartup.leaving{opacity:0;pointer-events:none}
+.office-start-content{text-align:center;display:grid;justify-items:center;gap:12px}
+.office-start-ring{width:min(58vw,260px);height:auto;overflow:visible;filter:drop-shadow(0 0 14px #c6a35a35)}
+.office-rotor{transform-origin:120px 120px;transform-box:view-box}
+.office-outer{animation:officeOuter 2.65s cubic-bezier(.2,.72,.25,1) both}
+.office-middle{animation:officeMiddle 2.65s cubic-bezier(.2,.72,.25,1) both}
+.office-inner{animation:officeInner 2.65s cubic-bezier(.2,.72,.25,1) both}
+.office-core{transform-origin:120px 120px;animation:officeCore 2.65s ease both}
+@keyframes officeOuter{0%{transform:rotate(-100deg)}35%{transform:rotate(100deg)}45%{transform:rotate(92deg)}65%{transform:rotate(195deg)}73%{transform:rotate(188deg)}100%{transform:rotate(240deg)}}
+@keyframes officeMiddle{0%{transform:rotate(80deg)}34%{transform:rotate(-115deg)}46%{transform:rotate(-105deg)}66%{transform:rotate(-180deg)}75%{transform:rotate(-174deg)}100%{transform:rotate(-220deg)}}
+@keyframes officeInner{0%{transform:rotate(-45deg)}40%{transform:rotate(130deg)}50%{transform:rotate(120deg)}70%{transform:rotate(225deg)}80%{transform:rotate(218deg)}100%{transform:rotate(255deg)}}
+@keyframes officeCore{0%,30%{opacity:.4}45%,65%{opacity:1}70%{opacity:.55}78%,100%{opacity:1}}
+.office-start-name{font:400 27px Georgia,serif;letter-spacing:.22em;padding-left:.22em}
+.office-start-status{font-size:11px;letter-spacing:.16em;color:#d8c38f;text-transform:uppercase;min-height:16px}
+@media(prefers-reduced-motion:reduce){#officeStartup{display:none}.office-rotor,.office-core{animation:none}}
+@media print{#officeStartup{display:none!important}}
+</style>
 </head>
 <body>
+<div id="officeStartup" aria-hidden="true">
+  <div class="office-start-content">
+    <svg class="office-start-ring" viewBox="0 0 240 240">
+      <circle cx="120" cy="120" r="108" fill="none" stroke="#625739" stroke-width="1"/>
+      <g class="office-rotor office-outer" fill="none" stroke="#e2c688" stroke-width="7">
+        <circle cx="120" cy="120" r="96" stroke-dasharray="128 23" transform="rotate(-8 120 120)"/>
+      </g>
+      <g class="office-rotor office-middle" fill="none" stroke="#aa874b" stroke-width="5">
+        <circle cx="120" cy="120" r="80" stroke-dasharray="35 15" transform="rotate(12 120 120)"/>
+      </g>
+      <g class="office-rotor office-inner" fill="none" stroke="#c7a35f" stroke-width="9">
+        <circle cx="120" cy="120" r="64" stroke-dasharray="72 28"/>
+      </g>
+      <g class="office-core">
+        <circle cx="120" cy="120" r="47" fill="#30291b" stroke="#80683c" stroke-width="1.5"/>
+        <text x="120" y="133" fill="#f8efda" font-size="38" text-anchor="middle" font-family="Georgia,serif">L</text>
+      </g>
+    </svg>
+    <div class="office-start-name">LAIQ</div>
+    <div class="office-start-status" id="officeStartupStatus">Initializing</div>
+  </div>
+</div>
+<script>
+(function(){
+  const overlay=document.getElementById('officeStartup');
+  const main=document.querySelector('main.workspace');
+  if(!overlay)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){overlay.remove();return;}
+  if(main)main.inert=true;
+  const status=document.getElementById('officeStartupStatus');
+  setTimeout(()=>{status.textContent='Engaging';},950);
+  setTimeout(()=>{status.textContent='Ready';},1900);
+  setTimeout(()=>{
+    overlay.classList.add('leaving');
+    setTimeout(()=>{overlay.remove();if(main)main.inert=false;},350);
+  },2650);
+})();
+</script>
+<noscript><style>#officeStartup{display:none!important}</style></noscript>
 <main class="workspace">
 <div class="inner">
-  <div class="mast"><span class="mark" aria-hidden="true">O</span> <span>Office workspace<small class="powered">Powered by LAIQ</small></span></div>
+  <div class="mast"><span class="mark" aria-hidden="true">L</span> <span>Office workspace<small class="powered">Powered by LAIQ</small></span></div>
   <header class="hero"><h1>Office Interface</h1><p>Access schedules, project files and calculation tools.</p></header>
   <h2 class="section-label">Workspace tools</h2>
   <nav class="grid" aria-label="Workspace tools">
@@ -103,7 +161,6 @@ html,body{min-height:100%;width:100%;margin:0;background:#151914}
 </main>
 </body>
 </html>
-
 
 
 
